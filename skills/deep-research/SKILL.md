@@ -138,6 +138,18 @@ Substitutions:
 
 Wait for the agent to return. Store the full output as `research_output`.
 
+### Step 3b: Persist research output to disk
+
+**CRITICAL:** Save `research_output` to disk IMMEDIATELY, before evaluation. This ensures the evaluator and reviser can access the full output even if inline text is truncated during agent dispatch.
+
+Generate a topic slug from the topic (lowercase, hyphens, no special characters, max 50 chars). Create the `docs/research/` directory if it does not exist.
+
+Write `research_output` to `docs/research/YYYY-MM-DD-{topic-slug}-findings.md` in the current project's repository.
+
+Store the file path as `research_output_path`.
+
+**After every merge in Phase 6c**, re-write this file with the updated `research_output`. The file on disk must always reflect the latest version.
+
 ---
 
 ## Phase 4: Evaluate
@@ -146,7 +158,7 @@ Dispatch a **research-evaluator** agent using the template at `./evaluator-promp
 
 Substitutions:
 - `{GENERATED_RESEARCH_PROMPT}` ← the prompt from Phase 2
-- `{RESEARCH_OUTPUT}` ← the output from Phase 3 (or the merged output after revision)
+- `{RESEARCH_OUTPUT_PATH}` ← the file path from Step 3b (e.g., `docs/research/2026-03-09-topic-findings.md`)
 - `{TECH_STACK}` ← the `tech_stack` from the explorer's context snapshot
 
 Wait for the agent to return. Store the full output as `evaluation_output`. Extract `final_grade` and `recommendation` from the evaluator's output.
@@ -202,7 +214,7 @@ Substitutions:
 - `{REVISION_MODE}` ← "LIGHT" or "STANDARD"
 - `{REVISION_BRIEF}` ← the brief from Step 6a
 - `{GENERATED_RESEARCH_PROMPT}` ← the original prompt from Phase 2
-- `{RESEARCH_OUTPUT}` ← the current `research_output`
+- `{RESEARCH_OUTPUT_PATH}` ← the file path from Step 3b
 
 Wait for the agent to return. Store as `revision_output`.
 
@@ -216,6 +228,8 @@ Integrate the reviser's output into the existing `research_output`:
 
 Update `research_output` with the merged result.
 
+**Re-persist to disk:** Overwrite the file at `research_output_path` with the updated `research_output`. The evaluator and reviser always read from this file, so it must reflect the latest version.
+
 ### Step 6d: Re-evaluate
 
 Go back to **Phase 4** with the updated `research_output`.
@@ -224,11 +238,11 @@ Go back to **Phase 4** with the updated `research_output`.
 
 ## Phase 7: Save
 
-### Step 7a: Write research artifact
+### Step 7a: Write final research artifact
 
-Generate a topic slug from the topic (lowercase, hyphens, no special characters, max 50 chars).
+The findings are already on disk at `research_output_path` (saved in Step 3b, updated after any merges in Step 6c).
 
-Write the full artifact to `docs/research/YYYY-MM-DD-{topic-slug}.md` in the **current project's repository** (NOT this plugin repo):
+Compose the final artifact by reading the findings file and wrapping it with metadata. Write to `docs/research/YYYY-MM-DD-{topic-slug}.md` in the **current project's repository** (NOT this plugin repo):
 
 ```markdown
 # Research: {Topic}

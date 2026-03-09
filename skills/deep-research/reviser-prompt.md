@@ -16,4 +16,8 @@ You are performing a **{REVISION_MODE}** revision of prior research. Follow your
 
 ## Original Research Output (your foundation — build on it, don't replace it)
 
-{RESEARCH_OUTPUT}
+The research output has been saved to disk. **Read the file first** to understand what was already well-covered:
+
+**File path:** `{RESEARCH_OUTPUT_PATH}`
+
+Read this file in its entirety before beginning revisions. Preserve everything that was marked as well-covered in the revision brief.

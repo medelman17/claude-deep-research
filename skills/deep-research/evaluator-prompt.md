@@ -12,7 +12,11 @@ Evaluate the following research output against its original prompt. Score across
 
 ## Research Output to Evaluate
 
-{RESEARCH_OUTPUT}
+The research output has been saved to disk. **Read the file first**, then evaluate it:
+
+**File path:** `{RESEARCH_OUTPUT_PATH}`
+
+Read this file in its entirety before scoring. Do not evaluate based on summaries or assumptions — read the actual document.
 
 ## Tech Stack Versions (for source currency checks)
 
