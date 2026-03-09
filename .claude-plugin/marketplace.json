@@ -1,8 +1,21 @@
 {
+  "name": "claude-deep-research",
+  "owner": {
+    "name": "Michael Edelman"
+  },
+  "metadata": {
+    "description": "Automated deep technical research with evaluation and revision loops",
+    "version": "1.0.0"
+  },
   "plugins": [
     {
       "name": "deep-research",
-      "path": "."
+      "source": {
+        "source": "url",
+        "url": "https://github.com/medelman17/claude-deep-research.git"
+      },
+      "description": "Automated deep technical research with evaluation and revision loops for Claude Code",
+      "version": "1.0.0"
     }
   ]
 }
