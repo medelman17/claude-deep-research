@@ -1,0 +1,16 @@
+{
+  "name": "deep-research",
+  "description": "Automated deep technical research with evaluation and revision loops for Claude Code",
+  "version": "1.0.0",
+  "author": {
+    "name": "Michael Edelman"
+  },
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "spikes",
+    "evaluation",
+    "deep-research",
+    "technical-research"
+  ]
+}
